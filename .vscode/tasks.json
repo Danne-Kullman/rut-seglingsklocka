@@ -1,0 +1,118 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "RUT 1-3: Installera ESP32 och Arduino-bibliotek",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/arduino_watch.py",
+        "setup"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "${workspaceFolder}/tools/arduino_watch.py",
+          "setup"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RUT 1-3: Bygg",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/arduino_watch.py",
+        "build"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "${workspaceFolder}/tools/arduino_watch.py",
+          "build"
+        ]
+      },
+      "problemMatcher": [
+        "$gcc"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "RUT 1-3: Lista USB-portar",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/arduino_watch.py",
+        "ports"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "${workspaceFolder}/tools/arduino_watch.py",
+          "ports"
+        ]
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "RUT 1-3: Ladda upp",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/arduino_watch.py",
+        "upload",
+        "--port",
+        "${input:watchPort}"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "${workspaceFolder}/tools/arduino_watch.py",
+          "upload",
+          "--port",
+          "${input:watchPort}"
+        ]
+      },
+      "problemMatcher": [
+        "$gcc"
+      ]
+    },
+    {
+      "label": "RUT 1-3: Seriemonitor",
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "${workspaceFolder}/tools/arduino_watch.py",
+        "monitor",
+        "--port",
+        "${input:watchPort}"
+      ],
+      "windows": {
+        "command": "py",
+        "args": [
+          "-3",
+          "${workspaceFolder}/tools/arduino_watch.py",
+          "monitor",
+          "--port",
+          "${input:watchPort}"
+        ]
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "watchPort",
+      "type": "promptString",
+      "description": "USB-port, t.ex. /dev/cu.usbmodem1101 eller COM3"
+    }
+  ]
+}

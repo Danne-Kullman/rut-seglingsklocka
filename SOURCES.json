@@ -1,0 +1,22 @@
+{
+  "release": "RUT 1-3 / 2026-12-08",
+  "firmware_basis": "Seglingsklocka_RUT_1-3.zip",
+  "source_files": [
+    {
+      "path": "simulator/gotland.py",
+      "content": "unchanged",
+      "sha256": "c3c68c0d3e40bef2002cfc422603f406c239c4745293de044be47f2eb2100670"
+    },
+    {
+      "path": "simulator/install/install-rut-gotland.sh",
+      "content": "unchanged",
+      "sha256": "0b12ead1140337a50a2814ce87b6c0670367dd5e56353ece09dad58ebe0111d7"
+    },
+    {
+      "path": "simulator/install/install-rut-simulator.sh",
+      "content": "unchanged",
+      "sha256": "2b16f233ecb0ce8ffd0f611a7b9c847061192ade2aef827ed3d5b4105afc8f14"
+    }
+  ],
+  "simulator_basis": "RUT_git_2026-12-03.zip"
+}

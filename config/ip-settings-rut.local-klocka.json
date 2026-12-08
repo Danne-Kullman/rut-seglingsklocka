@@ -1,0 +1,540 @@
+{
+  "instrumentpanelLayouts": {
+    "rut.local": {
+      "/@signalk/freeboard-sk/": {
+        "pages": [
+          {
+            "layouts": {
+              "xss": [
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 0,
+                  "i": "0-12_xss"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 2,
+                  "i": "0-11_xss"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 4,
+                  "i": "0-21_xss"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 6,
+                  "i": "0-22_xss"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 8,
+                  "i": "0-19_xss"
+                },
+                {
+                  "w": 2,
+                  "h": 3,
+                  "x": 0,
+                  "y": 10,
+                  "i": "0-0_xss"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 13,
+                  "i": "0-10_xss"
+                }
+              ],
+              "xxxl": [
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 0,
+                  "i": "0-12_xxxl"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 2,
+                  "i": "0-11_xxxl"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 4,
+                  "i": "0-21_xxxl"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 6,
+                  "i": "0-22_xxxl"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 8,
+                  "i": "0-19_xxxl"
+                },
+                {
+                  "w": 2,
+                  "h": 3,
+                  "x": 0,
+                  "y": 10,
+                  "i": "0-0_xxxl"
+                },
+                {
+                  "w": 2,
+                  "h": 2,
+                  "x": 0,
+                  "y": 13,
+                  "i": "0-10_xxxl"
+                }
+              ]
+            },
+            "layout": [
+              {
+                "w": 2,
+                "h": 2,
+                "x": 0,
+                "y": 0,
+                "i": "0-12"
+              },
+              {
+                "w": 2,
+                "h": 2,
+                "x": 0,
+                "y": 2,
+                "i": "0-11"
+              },
+              {
+                "w": 2,
+                "h": 2,
+                "x": 0,
+                "y": 4,
+                "i": "0-21"
+              },
+              {
+                "w": 2,
+                "h": 2,
+                "x": 0,
+                "y": 6,
+                "i": "0-22"
+              },
+              {
+                "w": 2,
+                "h": 2,
+                "x": 0,
+                "y": 8,
+                "i": "0-19"
+              },
+              {
+                "w": 2,
+                "h": 3,
+                "x": 0,
+                "y": 10,
+                "i": "0-0"
+              },
+              {
+                "w": 2,
+                "h": 2,
+                "x": 0,
+                "y": 13,
+                "i": "0-10"
+              }
+            ],
+            "widgets": [
+              {
+                "id": "0-19",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.environment.depth.belowTransducer",
+                  "path": "environment.depth.belowTransducer",
+                  "active": true,
+                  "unit": "m",
+                  "label": "DJUP",
+                  "selectedWidget": 0,
+                  "convertTo": "",
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 2
+                  }
+                }
+              },
+              {
+                "id": "0-20",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.environment.water.temperature",
+                  "path": "environment.water.temperature",
+                  "active": false,
+                  "unit": "K",
+                  "label": "environment.water.temperature",
+                  "selectedWidget": 0,
+                  "convertTo": ""
+                }
+              },
+              {
+                "id": "0-18",
+                "type": "compass",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.environment.wind.directionTrue",
+                  "path": "environment.wind.directionTrue",
+                  "active": false,
+                  "label": "TWD",
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 4
+                  },
+                  "selectedWidget": 0,
+                  "unit": "rad",
+                  "convertTo": "deg"
+                }
+              },
+              {
+                "id": "0-17",
+                "type": "windmeter",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.environment.wind.speedApparent",
+                  "path": "environment.wind.speedApparent",
+                  "active": false,
+                  "unit": "m/s",
+                  "label": "Apparent Wind",
+                  "initialDimensions": {
+                    "h": 4
+                  },
+                  "displayModeIndex": 0,
+                  "activeSources": {
+                    "rut-gotland.II.environment.wind.angleApparent": {
+                      "path": "environment.wind.angleApparent",
+                      "key": "rut-gotland.II.environment.wind.angleApparent",
+                      "sourceId": "rut-gotland.II"
+                    },
+                    "rut-gotland.II.environment.wind.speedApparent": {
+                      "path": "environment.wind.speedApparent",
+                      "key": "rut-gotland.II.environment.wind.speedApparent",
+                      "sourceId": "rut-gotland.II"
+                    }
+                  },
+                  "convertTo": ""
+                }
+              },
+              {
+                "id": "0-13",
+                "type": "compass",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.courseOverGroundMagnetic",
+                  "path": "navigation.courseOverGroundMagnetic",
+                  "active": false,
+                  "label": "COG(m)",
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 4
+                  },
+                  "selectedWidget": 0,
+                  "unit": "rad",
+                  "convertTo": "deg"
+                }
+              },
+              {
+                "id": "0-11",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.courseOverGroundTrue",
+                  "path": "navigation.courseOverGroundTrue",
+                  "active": true,
+                  "label": "COG",
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 2
+                  },
+                  "selectedWidget": 0,
+                  "unit": "rad",
+                  "convertTo": "deg"
+                }
+              },
+              {
+                "id": "0-10",
+                "type": "digitaldatetime",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.datetime",
+                  "path": "navigation.datetime",
+                  "active": true,
+                  "unit": "UTC",
+                  "label": "UTC",
+                  "formatDateIndex": 0,
+                  "convertTo": ""
+                }
+              },
+              {
+                "id": "0-3",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.gnss.antennaAltitude",
+                  "path": "navigation.gnss.antennaAltitude",
+                  "active": false,
+                  "unit": "m",
+                  "label": "navigation.gnss.antennaAltitude",
+                  "selectedWidget": 0,
+                  "convertTo": ""
+                }
+              },
+              {
+                "id": "0-6",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.gnss.differentialAge",
+                  "path": "navigation.gnss.differentialAge",
+                  "active": false,
+                  "unit": "s",
+                  "label": "navigation.gnss.differentialAge",
+                  "selectedWidget": 0,
+                  "convertTo": ""
+                }
+              },
+              {
+                "id": "0-7",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.gnss.differentialReference",
+                  "path": "navigation.gnss.differentialReference",
+                  "active": false,
+                  "unit": "",
+                  "label": "navigation.gnss.differentialReference",
+                  "selectedWidget": 0
+                }
+              },
+              {
+                "id": "0-5",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.gnss.geoidalSeparation",
+                  "path": "navigation.gnss.geoidalSeparation",
+                  "active": false,
+                  "unit": "",
+                  "label": "navigation.gnss.geoidalSeparation",
+                  "selectedWidget": 0
+                }
+              },
+              {
+                "id": "0-4",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.gnss.horizontalDilution",
+                  "path": "navigation.gnss.horizontalDilution",
+                  "active": false,
+                  "unit": "",
+                  "label": "navigation.gnss.horizontalDilution",
+                  "selectedWidget": 0
+                }
+              },
+              {
+                "id": "0-1",
+                "type": "specifictext",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.gnss.methodQuality",
+                  "path": "navigation.gnss.methodQuality",
+                  "active": false,
+                  "label": "navigation.gnss.methodQuality",
+                  "unit": ""
+                }
+              },
+              {
+                "id": "0-2",
+                "type": "specifictext",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.gnss.satellites",
+                  "path": "navigation.gnss.satellites",
+                  "active": false,
+                  "label": "navigation.gnss.satellites",
+                  "unit": ""
+                }
+              },
+              {
+                "id": "0-15",
+                "type": "compass",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.navigation.headingMagnetic",
+                  "path": "navigation.headingMagnetic",
+                  "active": false,
+                  "label": "Heading Magnetic",
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 4
+                  },
+                  "selectedWidget": 0,
+                  "unit": "rad",
+                  "convertTo": "deg"
+                }
+              },
+              {
+                "id": "0-14",
+                "type": "compass",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.navigation.headingTrue",
+                  "path": "navigation.headingTrue",
+                  "active": false,
+                  "label": "Heading True",
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 4
+                  },
+                  "selectedWidget": 0,
+                  "unit": "rad",
+                  "convertTo": "deg"
+                }
+              },
+              {
+                "id": "0-8",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.magneticVariation",
+                  "path": "navigation.magneticVariation",
+                  "active": false,
+                  "unit": "rad",
+                  "label": "navigation.magneticVariation",
+                  "selectedWidget": 0,
+                  "convertTo": "deg"
+                }
+              },
+              {
+                "id": "0-9",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.magneticVariationAgeOfService",
+                  "path": "navigation.magneticVariationAgeOfService",
+                  "active": false,
+                  "unit": "s",
+                  "label": "navigation.magneticVariationAgeOfService",
+                  "selectedWidget": 0,
+                  "convertTo": ""
+                }
+              },
+              {
+                "id": "0-0",
+                "type": "digitalposition",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.position",
+                  "path": "navigation.position",
+                  "active": true,
+                  "label": "POSITION",
+                  "formatPositionIndex": 0
+                }
+              },
+              {
+                "id": "0-12",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.GP",
+                  "key": "rut-gotland.GP.navigation.speedOverGround",
+                  "path": "navigation.speedOverGround",
+                  "active": true,
+                  "unit": "m/s",
+                  "label": "SOG",
+                  "selectedWidget": 0,
+                  "convertTo": "kn",
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 2
+                  }
+                }
+              },
+              {
+                "id": "0-16",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.navigation.speedThroughWater",
+                  "path": "navigation.speedThroughWater",
+                  "active": false,
+                  "unit": "m/s",
+                  "label": "navigation.speedThroughWater",
+                  "selectedWidget": 0,
+                  "convertTo": ""
+                }
+              },
+              {
+                "id": "0-21",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.environment.wind.angleApparent",
+                  "path": "environment.wind.angleApparent",
+                  "active": true,
+                  "label": "AWA",
+                  "unit": "rad",
+                  "convertTo": "deg",
+                  "selectedWidget": 0,
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 2
+                  }
+                }
+              },
+              {
+                "id": "0-22",
+                "type": "universal",
+                "options": {
+                  "sourceId": "rut-gotland.II",
+                  "key": "rut-gotland.II.environment.wind.speedApparent",
+                  "path": "environment.wind.speedApparent",
+                  "active": true,
+                  "label": "AWS",
+                  "unit": "m/s",
+                  "convertTo": "kn",
+                  "selectedWidget": 0,
+                  "initialDimensions": {
+                    "w": 2,
+                    "h": 2
+                  }
+                }
+              }
+            ],
+            "knownKeys": {}
+          }
+        ]
+      }
+    }
+  },
+  "instrumentpanelPreferredUnits": {},
+  "instrumentpanelColorScheme": {},
+  "instrumentpanelWidgetActiveMode": "all",
+  "instrumentpanelEnPathSubscription": "",
+  "instrumentpanelNotificationLevelAbove": "alert",
+  "instrumentpanelWidgetBorder": {}
+}

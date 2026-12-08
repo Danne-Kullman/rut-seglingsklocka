@@ -1,0 +1,32 @@
+# Local simulation state and generated files
+.local/
+__pycache__/
+*.py[cod]
+.DS_Store
+._*
+build/
+dist/
+*.bin
+*.elf
+*.map
+# Local editor / machine configuration
+.idea/
+.vscode/*
+!.vscode/tasks.json
+!.vscode/settings.json
+.env
+.env.*
+!.env.example
+
+~$*
+wifi_config.h
+
+# AP debug loggar
+*.log
+*.log.[0-9]*
+
+# Arduino CLI and VS Code generated files
+.build/
+.arduino-data/
+.clangd/
+.arduino-libraries/
