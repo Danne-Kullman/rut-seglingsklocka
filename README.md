@@ -2,8 +2,16 @@
 
 RUT 1-3 visar NMEA 0183-instrumentdata på en Waveshare ESP32-S3-Touch-AMOLED-2.06.
 Gotlandssimulatorn genererar data på Raspberry Pi för prov med Signal K och klockan.
-Versionen kombinerar klockan från RUT 1-3-arbetsytan med simulatorn från paketet
-den 3 december 2026.
+
+Projektet är skapat utifrån en ide i ett annat projekt men när jag väl hade hårdvaran så började jag från början. Det som ligger i min plan är att bygga för en annan klocka med bättre tålighet och vattenskydd samt att bygga en ESP32-baserad gateway mellan NMEA2000 och WiFi. 
+
+Tänkt ny hårdvara:
+
+Nästa steg:
+Buggrättning.
+Firmware för gateway som hämtar NMEA2000 från bus till WiFi. 
+BLE anslutning från Victron-enheter som MNEA-data på WiFi och NMEA2000. 
+
 
 ## Kom igång
 
