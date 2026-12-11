@@ -20,6 +20,8 @@ EXCLUDED = {".git", ".local", "__pycache__", ".idea", ".build", ".arduino-data",
 def package_files():
     for path in sorted(ROOT.rglob("*")):
         relative = path.relative_to(ROOT)
+        if relative.as_posix() == "README.md":
+            continue
         if not path.is_file() or any(p in EXCLUDED for p in relative.parts):
             continue
         if ".vscode" in relative.parts and relative.as_posix() not in {
