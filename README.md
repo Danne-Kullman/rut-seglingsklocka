@@ -7,6 +7,11 @@ Projektet är skapat utifrån en ide i ett annat projekt men när jag väl hade 
 
 Tänkt ny hårdvara:
 
+https://lilygo.cc/products/t-watch-ultra?srsltid=AY6E960iwPtgytISI6SbFjLYFJAgJlK39qlkSznXJBmCc-RnIrnxRZOP&_su_rec=0Lq6txJWWycFM4LugkEYlG8bMBGgKhjH9zecR2WPl1uvL3HRuFYGgfBa-4odrNwNO-KHP-Ox-9xxznmboXDZVk4A9R0IiCq4107aCocnSv9Ccfp_v7XGRqHBdwB6Z7MIGMc0mQGJifV_jHbXlFGEkmFo6G-1cnuHNRdp_UBuopYDxYlIpYfOYc2nDWecfADXPdB84qQxujz7VaJcL_R-oeYLPioJ7sliZhnLILZzmH1YrQHtyIW5raYtiCev7NQgjn1NQ3_SS4Nz6GC4TouEaXRU1QjjZaR10e0Lio6Ws29WYjRyxp4-kZnVYlvGbWRIXljARA&_su_rec_id=83b41749-e0ee-4ee7-be65-c0128f46bd59-1797010977
+
+Display och gateway
+https://www.waveshare.com/esp32-s3-touch-lcd-4.htm?srsltid=AY6E961T7YR_lepFYTjnnboUBNUTa4LKqh_uwr2WQQHsFDMZszDDMkT_
+
 Nästa steg:
 Buggrättning.
 Firmware för gateway som hämtar NMEA2000 från bus till WiFi. 
