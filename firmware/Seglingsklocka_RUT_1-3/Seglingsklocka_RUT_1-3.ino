@@ -236,7 +236,8 @@ const uint32_t LAGESKNAPP_MS = 2000;
 const uint8_t LJUS_NIVAER[] = {10, 30, 60, 100};
 uint8_t ljusIndex = 3;
 bool ljusKnappOK = false;
-// AP-debug med scripts/ap_debug_server.py. Servern simulerar lage lokalt.
+// AP_LIVE false = AP_DEBUG: servern (ap_server.py) loggar bara, skickar aldrig till N2K.
+// Satt till true forst nar servern kan skicka skarpt och ar verifierad vid kaj.
 #define AP_LIVE false
 struct ApRequest { int command; uint32_t session; uint32_t created; };
 QueueHandle_t apKo = nullptr;
@@ -524,11 +525,11 @@ void apNatverk(IPAddress ip) {
                 size_t fl = strlen(forvantat);
                 bool ok = strncmp(reply, forvantat, fl) == 0 && (reply[fl] == 0 || reply[fl] == ' ');
                 result = ok ? 2 : 8;
-                if (ok) {  // Bara statusfalt fran mottagaren uppdaterar visat lage.
+                if (ok) {  // Lage kommer fran servern, inte fran vad vi skickade.
                   const char* on = strstr(reply, " ON=");
                   const char* md = strstr(reply, " MODE=");
-                  if (on) apLagePa.store(on[4] == '1' ? 1 : on[4] == '0' ? 0 : -1);
-                  if (md) apLageMod.store(md[6] == '1' ? 1 : md[6] == '0' ? 0 : -1);
+                  apLagePa.store(on ? (on[4] == '1' ? 1 : on[4] == '0' ? 0 : -1) : -1);
+                  apLageMod.store(md ? (md[6] == '1' ? 1 : md[6] == '0' ? 0 : -1) : -1);
                 }
                 break;
               }
@@ -752,7 +753,7 @@ void ritaTopp(bool) {
     ritaPil(gfx->width() - 44, false);
   }
 
-  textMitt("NoRLIN-34 RUT", 32, 3, FARG_ACCENT);
+  textMitt("NoRLIN-34 spec RUT", 32, 3, FARG_ACCENT);
 }
 
 void ritaStatus() {
