@@ -753,7 +753,7 @@ void ritaTopp(bool) {
     ritaPil(gfx->width() - 44, false);
   }
 
-  textMitt("NoRLIN-34 spec RUT", 32, 3, FARG_ACCENT);
+  textMitt("NoRLIN-34 RUT", 32, 3, FARG_ACCENT);
 }
 
 void ritaStatus() {
