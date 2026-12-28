@@ -18,7 +18,7 @@ ROUTE = [
     ("Svenska Hogarna SO",59.415,19.640), ("Mot Salvorev",58.700,19.650),
     ("Salvorev ost",58.100,19.580), ("Faro ost",57.980,19.650),
     ("Gotland nordost",57.750,19.250), ("Ostergarn ost",57.450,19.180),
-    ("Gotland sydost",57.150,18.850), ("Hoburgs rev ost",56.870,18.450),
+    ("Gotland sydost",57.150,19.464), ("Hoburgs rev ost",56.870,18.450),
     ("Hoburgs rev syd",56.830,18.120), ("Hoburgen vast",56.980,18.000),
     ("Karls oarna vast",57.250,17.800), ("Visby hav",57.640,18.200),
     ("Mot Almagrundet",58.450,18.650), ("Almagrundet ost",59.155,19.150),

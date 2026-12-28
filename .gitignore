@@ -30,3 +30,4 @@ wifi_config.h
 .arduino-data/
 .clangd/
 .arduino-libraries/
+.aider*
