@@ -31,3 +31,5 @@ wifi_config.h
 .clangd/
 .arduino-libraries/
 .aider*
+victron_config.h
+/build/

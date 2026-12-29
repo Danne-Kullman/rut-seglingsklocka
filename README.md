@@ -1,4 +1,31 @@
-# RUT Tacking Clock and Simulator
+# RUT Sail-watch
+
+<!-- RUT-STATUS-BEGIN -->
+## Project status · 29 December 2026
+
+![RUT debug setup showing USB and TCP traffic between the Mac, display and watch](docs/RUT-debug.svg)
+
+| Component | Version | Features |
+| --- | --- | --- |
+| [Sailing watch](firmware/Seglingsklocka_RUT_1-4/) | 1.4 | Race, cruise, battery, autopilot controls, mode selection and diagnostics |
+| [RUT Display 4 V4](firmware/RUT_Display_4/) | 0.7.3 DEBUG | USB input, Wi-Fi, mDNS, NMEA server, Victron BLE receiver and passive CAN monitoring |
+| [USB simulator](simulator/display4/rut_usb.py) | macOS | Gotland sailing route and optional simulated battery and solar data |
+
+**Autopilot commands are simulated.** The watch uses `AP_LIVE=false`. The display logs commands over USB and returns simulated status to the watch. It sends no commands to CAN, SeaTalkng or a physical autopilot.
+
+### Run a local test
+
+1. Copy each sketch’s `wifi_config.example.h` to `wifi_config.h`. Connect both devices to the same trusted Wi-Fi network. Reserve `rut.local` for the display.
+2. Build the watch in VS Code with Arduino CLI and the display in Arduino IDE. See the [display setup guide](docs/RUT_Display4_DEBUG.md).
+3. Close the display’s serial monitor. Run `python3 simulator/display4/rut_usb.py --victron`. Append the display’s serial port if multiple USB devices are connected.
+4. Run `nc rut.local 10110` to inspect NMEA 0183 data. Press Ctrl+C to stop. Run `printf 'AP STATUS\n' | nc -w 2 rut.local 10111` to check the simulated autopilot state.
+
+The watch shows state of charge, battery voltage and current, consumed amp-hours, solar power and daily yield. Tap a value for details. Readings expire after ten seconds. The hub uses IIXDR and the project-specific PRUTB and PRUTS sentences.
+
+The USB simulator feeds the decoder after the BLE and decryption stages. Live Victron reception and onboard CAN still need verification. Simulated readings look like real readings on the watch. Keep `victron_config.h` and `wifi_config.h` private.
+
+The [standalone AP test server](simulator/display4/ap_debug_server.py) supports separate testing. The display already provides this service on TCP 10111.
+<!-- RUT-STATUS-END -->
 
 RUT 1-3 displays NMEA 0183 instrument data on a Waveshare ESP32-S3-Touch-AMOLED-2.06.
 The Gotland simulator generates data on Raspberry Pi for testing with Signal K and the clock.
