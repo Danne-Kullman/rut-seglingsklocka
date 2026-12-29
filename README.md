@@ -176,22 +176,6 @@ field to enlarge it.
 | Simulator map | http://rut.local:8088 |
 | NTP example | UDP 123 on 192.168.50.1 |
 
-## Verification and Publishing
-
-```bash
-python3 tools/check_package.py --require-board-support
-python3 -m unittest discover -s tests -v
-```
-
-GitHub Actions runs package controls, TCP tests and a separate ESP32 build.
-See the [verification plan](docs/VERIFIERING.md) for installation and hardware testing.
-Build tools, ESP32 core, Arduino libraries and Signal K are installed according to the guides.
-The package contains the project source code and simulator installation scripts.
-
-- [Publish on GitHub](docs/GITHUB.md)
-- [Demonstrate the project](docs/DEMO.md)
-- [Install Arduino libraries](docs/FIRMWARE.md#arduino-ide)
-
 ## Related Projects and Inspiration
 
 
