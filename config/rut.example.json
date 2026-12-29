@@ -1,0 +1,14 @@
+{
+  "watch": {
+    "sketch": "Seglingsklocka_RUT_1-4",
+    "sketchbook": "~/Documents/Arduino",
+    "fqbn": "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=default",
+    "port": "/dev/cu.usbmodem142401"
+  },
+  "display4": {
+    "sketch": "RUT_Display_4",
+    "sketchbook": "~/Documents/Arduino_RUT_Display4",
+    "fqbn": "esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,USBMode=hwcdc,CDCOnBoot=default,PartitionScheme=huge_app",
+    "port": "/dev/cu.usbmodem14401"
+  }
+}

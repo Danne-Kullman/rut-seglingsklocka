@@ -33,3 +33,7 @@ wifi_config.h
 .aider*
 victron_config.h
 /build/
+/config/rut.local.json
+**/wifi_config.h
+**/victron_config.h
+**/__pycache__/

@@ -13,19 +13,116 @@
 
 **Autopilot commands are simulated.** The watch uses `AP_LIVE=false`. The display logs commands over USB and returns simulated status to the watch. It sends no commands to CAN, SeaTalkng or a physical autopilot.
 
-### Run a local test
-
-1. Copy each sketch’s `wifi_config.example.h` to `wifi_config.h`. Connect both devices to the same trusted Wi-Fi network. Reserve `rut.local` for the display.
-2. Build the watch in VS Code with Arduino CLI and the display in Arduino IDE. See the [display setup guide](docs/RUT_Display4_DEBUG.md).
-3. Close the display’s serial monitor. Run `python3 simulator/display4/rut_usb.py --victron`. Append the display’s serial port if multiple USB devices are connected.
-4. Run `nc rut.local 10110` to inspect NMEA 0183 data. Press Ctrl+C to stop. Run `printf 'AP STATUS\n' | nc -w 2 rut.local 10111` to check the simulated autopilot state.
-
 The watch shows state of charge, battery voltage and current, consumed amp-hours, solar power and daily yield. Tap a value for details. Readings expire after ten seconds. The hub uses IIXDR and the project-specific PRUTB and PRUTS sentences.
 
 The USB simulator feeds the decoder after the BLE and decryption stages. Live Victron reception and onboard CAN still need verification. Simulated readings look like real readings on the watch. Keep `victron_config.h` and `wifi_config.h` private.
 
 The [standalone AP test server](simulator/display4/ap_debug_server.py) supports separate testing. The display already provides this service on TCP 10111.
 <!-- RUT-STATUS-END -->
+
+<!-- RUT-CLI-BEGIN -->
+## Build both devices with VS Code and Arduino CLI
+
+Open the repository root in VS Code. Both ESP32-S3 targets use the Arduino framework. The same scripts run in the integrated terminal and in VS Code Tasks. PlatformIO and Arduino IDE are optional.
+
+### Prepare your Mac
+
+Install Python 3.9 or later and Arduino CLI. If the CLI is missing, run `brew install arduino-cli`. Check the installed tools and ESP32 core.
+
+```bash
+python3 --version
+arduino-cli version
+arduino-cli core list
+```
+
+The development Mac uses Arduino CLI 1.6.1 and Espressif ESP32 core 3.3.11. Keep an existing working core. On a new Mac with no ESP32 core, run the following once.
+
+```bash
+INDEX=https://espressif.github.io/arduino-esp32/package_esp32_index.json
+arduino-cli core update-index --additional-urls "$INDEX"
+arduino-cli core install esp32:esp32@3.3.11 --additional-urls "$INDEX"
+```
+
+### Configure the two targets
+
+| Target | Sketch | Local library directory |
+| --- | --- | --- |
+| `watch` | [Sail-watch 1.4](firmware/Seglingsklocka_RUT_1-4/) | `~/Documents/Arduino/libraries` |
+| `display4` | [Display 4 V4 0.7.3 DEBUG](firmware/RUT_Display_4/) | `~/Documents/Arduino_RUT_Display4/libraries` |
+
+The runner sets `ARDUINO_DIRECTORIES_USER` separately for each build. Keep the two graphics library installations separate. The watch uses Arduino GFX 1.7.0 and Arduino DriveBus 1.0.1. The display uses the Waveshare V4 graphics library, WS_CH32_IO and NimBLE-Arduino 2.x. On a fresh machine, install or restore these libraries before compiling.
+
+1. If `config/rut.local.json` is missing, copy `config/rut.example.json` to that path. Set the sketchbook roots, board profiles and serial ports for this Mac. The sketchbook root is the parent of the libraries directory.
+2. Keep existing private headers. For each missing `wifi_config.h`, copy that sketch’s own `wifi_config.example.h` beside its `.ino` file and enter the Wi-Fi credentials. The two headers use different variable names.
+3. For the display, copy `victron_config.example.h` to `victron_config.h` if missing. Leave both MAC addresses empty for USB simulation.
+4. Keep local configuration, credentials and compiled binaries out of Git. Run `git status --short` before committing.
+
+### Build and upload
+
+Run **Tasks: Run Task** in VS Code and choose **RUT: Build All**, or press **Cmd+Shift+B** on macOS with the RUT tasks installed. The terminal equivalents are shown below.
+
+```bash
+bash scripts/rut.sh check
+bash scripts/rut.sh devices
+bash scripts/rut.sh build all
+```
+
+| Action | Watch | Display |
+| --- | --- | --- |
+| Build | `bash scripts/rut.sh build watch` | `bash scripts/rut.sh build display4` |
+| Upload | `bash scripts/rut.sh upload watch` | `bash scripts/rut.sh upload display4` |
+| Monitor at 115200 baud | `bash scripts/rut.sh monitor watch` | `bash scripts/rut.sh monitor display4` |
+| Build output | `build/watch/` | `build/display4/` |
+
+**Build All only compiles.** Upload rebuilds the selected target and prompts for its name. Both boards may appear as ESP32-S3 devices. Identify each port by unplugging one board at a time. Verify the flash size, partition scheme and OPI PSRAM settings against the working device profile before uploading. Close the monitor or simulator using that port first.
+
+### Test the complete system
+
+<!-- RUT-SIM-BEGIN -->
+#### Run the Victron simulator in a separate terminal
+
+Connect the watch and display to the same trusted Wi-Fi network. Only the display should advertise `rut.local`. Connect the display to the Mac over USB. For simulated energy data, leave both MAC addresses empty in the display's `victron_config.h` before building and uploading its firmware.
+
+1. In VS Code, keep your development terminal open. Select **Terminal → New Terminal** for the simulator.
+2. In the new terminal, switch to the repository root. Adjust the first line if you cloned the repository elsewhere.
+
+```bash
+cd "$HOME/Downloads/rut-seglingsklocka"
+pwd
+ls scripts/rut.sh
+```
+
+On the development Mac, `pwd` should print `/Users/daniel/Downloads/rut-seglingsklocka`. Check that `scripts/rut.sh` exists before continuing.
+
+3. Start the simulator in this second terminal and leave it running.
+
+```bash
+bash scripts/rut.sh sim victron
+```
+
+The simulator sends a sailing route around Gotland, GPS position, speed, course, wind, depth and simulated BMV-712 Smart and SmartSolar MPPT readings over USB. The same terminal displays debug messages from the display, including simulated autopilot commands. For navigation alone, stop the simulator and run `bash scripts/rut.sh sim navigation`.
+
+| VS Code terminal | Purpose | Command from the repository root |
+| --- | --- | --- |
+| 1 | Build both targets | `bash scripts/rut.sh build all` |
+| 2 | Run the USB simulator | `bash scripts/rut.sh sim victron` |
+| 3 (optional) | Monitor the watch | `bash scripts/rut.sh monitor watch` |
+
+**Only one program can use the display's serial port at a time.** Close the display monitor before starting the simulator. Do not run `bash scripts/rut.sh monitor display4` while it is active. The watch monitor can run alongside the simulator on its own port.
+
+To update the display, press **Ctrl+C** in terminal 2, run `bash scripts/rut.sh upload display4` in terminal 1, then restart the simulator in terminal 2. Stop the watch monitor before uploading to the watch. If USB ports change, run `bash scripts/rut.sh devices` and update `config/rut.local.json`.
+<!-- RUT-SIM-END -->
+
+#### Check the TCP connections
+
+In terminal 1, check the NMEA stream with `nc -4 rut.local 10110`. Stop it with Ctrl+C, then query the simulated autopilot.
+
+```bash
+printf 'AP STATUS\n' | nc -4 -w 2 rut.local 10111
+```
+
+Expect a reply beginning with `OK STATUS`. The AP server logs commands and simulates state. CAN is listen-only. See the [display debug guide](docs/RUT_Display4_DEBUG.md) for message formats and diagnostics.
+<!-- RUT-CLI-END -->
 
 RUT 1-3 displays NMEA 0183 instrument data on a Waveshare ESP32-S3-Touch-AMOLED-2.06.
 The Gotland simulator generates data on Raspberry Pi for testing with Signal K and the clock.
